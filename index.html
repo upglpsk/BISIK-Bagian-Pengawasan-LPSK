@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISIK Bagian Pengawasan 🗣️ — Dashboard Pelaporan Gratifikasi LPSK RI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lpsk: {
+                            blue: '#0F2C59',
+                            sky: '#0066CC',
+                            gold: '#D4AF37',
+                            light: '#F8FAFC',
+                            accent: '#2563EB',
+                            dark: '#0A192F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+    <!-- TOP MESSAGE BANNER -->
+    <div class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-extrabold text-center py-2.5 px-4 text-xs sm:text-sm tracking-wide shadow-md border-b border-amber-600/30 flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-quote-left text-slate-900/60"></i>
+        <span>Biasakan yang benar, bukan benarkan yang biasa!</span>
+        <i class="fa-solid fa-quote-right text-slate-900/60"></i>
+    </div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 bg-lpsk-blue text-white shadow-xl border-b border-blue-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Title with BISIK Stand Out Styling -->
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-lg flex items-center justify-center shrink-0">
+                        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-2xl text-amber-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline space-x-2">
+                            <!-- BISIK HEAVY STAND OUT STYLING -->
+                            <span class="font-black text-2xl sm:text-3xl text-amber-400 tracking-wider drop-shadow-md">BISIK</span>
+                            <span class="font-bold text-sm sm:text-base text-slate-100 tracking-normal">Bagian Pengawasan 🗣️</span>
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-bold text-amber-300/90 tracking-tight">
+                            (Bijak Menyikapi Setiap Indikasi Gratifikasi)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Buttons -->
+                <div class="hidden lg:flex items-center space-x-2.5">
+                    <a href="https://bit.ly/HiSabwasLPSK" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold px-3.5 py-2 rounded-xl text-xs transition-all shadow-md hover:scale-105">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>HiSabwas LPSK</span>
+                    </a>
+                    <a href="https://gol.kpk.go.id" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-3.5 py-2 rounded-xl text-xs border border-white/20 transition-all">
+                        <i class="fa-solid fa-globe text-red-400"></i>
+                        <span>KPK GOL</span>
+                    </a>
+                    <a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm">
+                        <i class="fa-solid fa-book-open text-amber-300"></i>
+                        <span>Literasi Gratifikasi</span>
+                    </a>
+                    <!-- RESTORED ACTION BUTTON "CEK KEWAJIBAN LAPOR" -->
+                    <button onclick="openWizard()" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-md hover:ring-2 hover:ring-amber-400">
+                        <i class="fa-solid fa-circle-question text-amber-300"></i>
+                        <span>Cek Kewajiban Lapor</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobileMenuBtn" class="text-slate-200 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-blue-900 bg-lpsk-dark px-4 pt-3 pb-6 space-y-2 text-xs">
+            <a href="https://bit.ly/HiSabwasLPSK" target="_blank" class="block w-full text-center bg-amber-500 text-slate-900 font-extrabold py-2.5 rounded-xl">
+                <i class="fa-solid fa-paper-plane mr-2"></i> Lapor via HiSabwas (bit.ly/HiSabwasLPSK)
+            </a>
+            <a href="https://gol.kpk.go.id" target="_blank" class="block w-full text-center bg-slate-800 text-white font-semibold py-2.5 rounded-xl border border-slate-700">
+                <i class="fa-solid fa-globe text-red-400 mr-2"></i> Portal KPK GOL (gol.kpk.go.id)
+            </a>
+            <a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" class="block w-full text-center bg-emerald-700 text-white font-semibold py-2.5 rounded-xl">
+                <i class="fa-solid fa-book-open text-amber-300 mr-2"></i> Materi Literasi Gratifikasi LPSK
+            </a>
+            <button onclick="openWizard()" class="w-full text-center bg-blue-600 text-white font-bold py-2.5 rounded-xl">
+                <i class="fa-solid fa-circle-question mr-2"></i> Cek Kewajiban Lapor
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION & DIRECT PORTAL ACCESS -->
+    <section class="bg-gradient-to-br from-lpsk-blue via-slate-900 to-lpsk-dark text-white py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-800 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center space-x-2 bg-amber-400/10 text-amber-300 border border-amber-400/30 px-3.5 py-1.5 rounded-full text-xs font-bold">
+                        <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                        <span>Bagian Pengawasan LPSK RI — UPG LPSK</span>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+                            <span class="text-amber-400 text-4xl sm:text-5xl lg:text-6xl font-black drop-shadow-lg mr-2">BISIK</span> 
+                            <span class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-100">Bagian Pengawasan 🗣️</span>
+                        </h1>
+                        <p class="text-amber-300 font-extrabold text-base sm:text-lg tracking-wide">
+                            (Bijak Menyikapi Setiap Indikasi Gratifikasi)
+                        </p>
+                    </div>
+
+                    <!-- TAGLINE CARD WITH EXACT SPACING REQUIREMENT -->
+                    <div class="bg-slate-800/90 border border-amber-400/50 rounded-2xl p-4 sm:p-5 max-w-xl backdrop-blur space-y-3 shadow-xl">
+                        <div class="flex items-start space-x-3 text-amber-300">
+                            <i class="fa-solid fa-bullhorn text-amber-400 text-lg mt-1 shrink-0"></i>
+                            <div class="space-y-2 text-xs sm:text-sm font-semibold text-amber-100 leading-relaxed">
+                                <p class="text-white font-medium">"Sebelum menerima gratifikasi, ber "bisik" (berkonsultasi) dulu ke Bagian Pengawasan.</p>
+                                
+                                <p class="text-amber-300 font-extrabold pt-1">Bijak Menilai, Bijak Melapor"</p>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-200 border-t border-slate-700/80 pt-2.5 flex items-center space-x-2 font-bold">
+                            <i class="fa-solid fa-circle-check text-amber-400 shrink-0"></i>
+                            <span class="text-amber-200">Biasakan yang benar, bukan benarkan yang biasa!</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
+                        Dashboard Edukasi, Konsultasi, dan Pelaporan Gratifikasi yang dikembangkan oleh <strong>Bagian Pengawasan LPSK</strong> selaku Unit Pengendalian Gratifikasi (UPG) untuk memfasilitasi Insan LPSK dalam menjaga integritas, profesionalisme, dan efektivitas tata kelola.
+                    </p>
+
+                    <!-- Quick Navigation Badges (Without numbers) -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="#perbedaan" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-scale-balanced text-amber-400 mr-1.5"></i> Perbedaan Gratifikasi, Suap, & Pemerasan
+                        </a>
+                        <a href="#pengecualian" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> 16 Jenis Tidak Wajib Lapor
+                        </a>
+                        <a href="#tata-cara" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-diagram-project text-blue-400 mr-1.5"></i> Tata Cara Pelaporan
+                        </a>
+                        <a href="#penetapan-status" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-gavel text-amber-400 mr-1.5"></i> Penetapan Status Kepemilikan
+                        </a>
+                        <a href="#jangka-waktu" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-clock text-amber-400 mr-1.5"></i> Jangka Waktu Penetapan
+                        </a>
+                        <a href="#tindak-lanjut" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-box-open text-emerald-400 mr-1.5"></i> Tindak Lanjut Hasil Pelaporan
+                        </a>
+                        <a href="#upg-role" class="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                            <i class="fa-solid fa-user-shield text-purple-400 mr-1.5"></i> Peran UPG Bagian Pengawasan
+                        </a>
+                        <a href="#literasi-gratifikasi" class="text-xs bg-emerald-900/60 hover:bg-emerald-800/80 text-emerald-300 px-3 py-1.5 rounded-lg border border-emerald-700 transition">
+                            <i class="fa-solid fa-book-open text-emerald-400 mr-1.5"></i> Materi Literasi Gratifikasi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DIRECT REPORTING CARDS -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Portal Internal LPSK Card (HiSabwas) -->
+                    <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl p-4 text-slate-900 shadow-xl border border-amber-300/40 relative overflow-hidden flex flex-col justify-between hover:shadow-amber-500/20 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-slate-900/10 flex items-center justify-center font-bold text-slate-900 text-base">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <span class="text-[9px] uppercase font-extrabold px-2 py-0.5 bg-slate-900 text-amber-300 rounded">
+                                    Internal LPSK
+                                </span>
+                            </div>
+                            <h3 class="text-base font-extrabold mb-1">HiSabwas LPSK</h3>
+                            <p class="text-slate-800 text-[11px] mb-3 leading-snug">Portal utama pelaporan resmi UPG Bagian Pengawasan LPSK.</p>
+                        </div>
+                        
+                        <div>
+                            <div class="bg-slate-900/10 p-2 rounded-lg flex items-center justify-between mb-2 border border-slate-900/10 font-mono text-xs font-bold">
+                                <span class="truncate">bit.ly/HiSabwasLPSK</span>
+                                <button onclick="copyLink('https://bit.ly/HiSabwasLPSK')" class="text-[10px] bg-slate-900 text-white px-2 py-1 rounded hover:bg-slate-800 transition ml-1 shrink-0">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <a href="https://bit.ly/HiSabwasLPSK" target="_blank" rel="noopener noreferrer" 
+                               class="block w-full text-center bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold py-2.5 rounded-xl text-xs transition-all shadow-md">
+                                Lapor via HiSabwas <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Portal KPK GOL Card -->
+                    <div class="bg-slate-800/90 rounded-2xl p-4 text-white shadow-xl border border-slate-700/80 relative overflow-hidden flex flex-col justify-between hover:border-red-500/50 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-base">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <span class="text-[9px] uppercase font-extrabold px-2 py-0.5 bg-red-500/20 text-red-300 border border-red-500/30 rounded">
+                                    Portal KPK RI
+                                </span>
+                            </div>
+                            <h3 class="text-base font-extrabold mb-1">KPK GOL</h3>
+                            <p class="text-slate-300 text-[11px] mb-3 leading-snug">Pelaporan langsung ke Portal Gratifikasi Online KPK RI.</p>
+                        </div>
+
+                        <div>
+                            <div class="bg-slate-900 p-2 rounded-lg flex items-center justify-between mb-2 border border-slate-700 font-mono text-xs text-blue-300 font-bold">
+                                <span class="truncate">gol.kpk.go.id</span>
+                                <button onclick="copyLink('https://gol.kpk.go.id')" class="text-[10px] bg-slate-700 text-white px-2 py-1 rounded hover:bg-slate-600 transition ml-1 shrink-0">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <a href="https://gol.kpk.go.id" target="_blank" rel="noopener noreferrer" 
+                               class="block w-full text-center bg-red-600 hover:bg-red-500 text-white font-extrabold py-2.5 rounded-xl text-xs transition-all shadow-md">
+                                Buka KPK GOL <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Literasi Gratifikasi Card -->
+                    <div class="bg-slate-800/90 rounded-2xl p-4 text-white shadow-xl border border-emerald-500/40 relative overflow-hidden flex flex-col justify-between hover:border-emerald-400/80 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
+                                    <i class="fa-solid fa-book-open-reader"></i>
+                                </div>
+                                <span class="text-[9px] uppercase font-extrabold px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded">
+                                    Modul & E-Book
+                                </span>
+                            </div>
+                            <h3 class="text-base font-extrabold mb-1">Literasi Gratifikasi</h3>
+                            <p class="text-slate-300 text-[11px] mb-3 leading-snug">Kumpulan e-book dan bahan literasi resmi Bagian Pengawasan.</p>
+                        </div>
+
+                        <div>
+                            <div class="bg-slate-900 p-2 rounded-lg flex items-center justify-between mb-2 border border-slate-700 font-mono text-xs text-emerald-300 font-bold">
+                                <span class="truncate">bit.ly/LiterasiGratifikasiLPSK</span>
+                                <button onclick="copyLink('https://bit.ly/LiterasiGratifikasiLPSK')" class="text-[10px] bg-slate-700 text-white px-2 py-1 rounded hover:bg-slate-600 transition ml-1 shrink-0">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+
+                            <a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" rel="noopener noreferrer" 
+                               class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-xs transition-all shadow-md">
+                                Akses Materi <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16 flex-grow">
+
+        <!-- SECTION: PERBEDAAN GRATIFIKASI, SUAP, DAN PEMERASAN -->
+        <section id="perbedaan" class="space-y-6 scroll-mt-24">
+            <div class="border-l-4 border-lpsk-gold pl-4">
+                <span class="text-xs font-extrabold text-amber-600 uppercase tracking-widest">Informasi Utama</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Perbedaan Gratifikasi, Suap, dan Pemerasan</h2>
+                <p class="text-slate-600 text-sm">Pahami perbedaan mendasar tiga bentuk tindak pidana korupsi berdasarkan UU No. 31/1999 jo UU No. 20/2001 & Peraturan KPK.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Gratifikasi -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all relative flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">Tanam Budi / Pasif</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-2">Gratifikasi</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Pemberian dalam arti luas (uang, barang, diskon, komisi, pinjaman tanpa bunga, tiket, fasilitas penginapan, pengobatan, dll) yang diterima oleh Pegawai Negeri/Penyelenggara Negara.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-2">
+                            <p><strong>Ciri Utama:</strong> Tidak ada kesepakatan awal (transaksi) di muka, berhubungan dengan jabatan/tugas.</p>
+                            <p><strong>Kunci Tindakan:</strong> Wajib dilaporkan dalam 30 hari kerja agar tidak dianggap suap.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Suap -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all relative flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-100 text-red-700 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-handshake-simple"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-full border border-red-200">Kesepakatan / Transaksional</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-2">Suap (Suap-Menyuap)</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Transaksi di mana ada kesepakatan (meeting of minds) antara pemberi dan penerima untuk berbuat atau tidak berbuat sesuatu yang bertentangan dengan kewajiban jabatannya.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-2">
+                            <p><strong>Ciri Utama:</strong> Ada janji/komitmen eksplisit di awal (Meeting of minds).</p>
+                            <p><strong>Kunci Tindakan:</strong> Pidana langsung (TIDAK BISA dihapus hanya dengan pelaporan).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Pemerasan -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all relative flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200">Paksaan Aktif Pejabat</span>
+                            <h3 class="text-xl font-bold text-slate-900 mt-2">Pemerasan</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Pegawai Negeri atau Penyelenggara Negara secara aktif memaksa seseorang memberikan sesuatu, membayar, atau menerima potongan untuk menguntungkan diri sendiri secara melawan hukum.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs space-y-2">
+                            <p><strong>Ciri Utama:</strong> Inisiatif aktif dan paksaan berasal dari Pejabat/Pegawai Negeri.</p>
+                            <p><strong>Kunci Tindakan:</strong> Korban dipaksa, tindakan pejabat adalah pidana murni.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="px-6 py-4 bg-slate-800 text-white font-bold text-sm flex items-center justify-between">
+                    <span><i class="fa-solid fa-table mr-2 text-amber-400"></i> Matriks Perbandingan Ringkas</span>
+                    <span class="text-xs font-normal text-slate-300">UU No. 31/1999 jo UU No. 20/2001</span>
+                </div>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                <th class="p-3.5">Indikator</th>
+                                <th class="p-3.5 text-amber-900 bg-amber-50/50">Gratifikasi</th>
+                                <th class="p-3.5 text-red-900 bg-red-50/50">Suap</th>
+                                <th class="p-3.5 text-purple-900 bg-purple-50/50">Pemerasan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-800 bg-slate-50">Inisiatif Pemberian</td>
+                                <td class="p-3.5">Pemberi pihak luar (tanam budi)</td>
+                                <td class="p-3.5">Bisa dari Pemberi atau Penerima</td>
+                                <td class="p-3.5 font-semibold text-purple-700">Pejabat/Pegawai Negeri (Memaksa)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-800 bg-slate-50">Kesepakatan (Transaksional)</td>
+                                <td class="p-3.5 text-emerald-600 font-semibold"><i class="fa-solid fa-xmark mr-1 text-red-500"></i> Tidak ada transaksi awal</td>
+                                <td class="p-3.5 text-red-600 font-semibold"><i class="fa-solid fa-check mr-1"></i> Ada transaksi / janji di awal</td>
+                                <td class="p-3.5"><i class="fa-solid fa-xmark mr-1 text-red-500"></i> Tidak ada transaksi (Paksaan)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-800 bg-slate-50">Sifat Hubungan Jabatan</td>
+                                <td class="p-3.5">Berhubungan dengan jabatan/tugas</td>
+                                <td class="p-3.5">Berlawanan dengan kewajiban/tugas</td>
+                                <td class="p-3.5">Penyalahgunaan kekuasaan jabatan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-800 bg-slate-50">Solusi Hukum Bagi Pegawai</td>
+                                <td class="p-3.5 font-bold text-emerald-600">Laporkan ke UPG/KPK &lt; 30 Hari Kerja</td>
+                                <td class="p-3.5 text-red-600 font-bold">Tolak tegas! Berpotensi Pidana</td>
+                                <td class="p-3.5 text-purple-700 font-bold">Jangan Lakukan! Pelanggaran Berat</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: 16 JENIS GRATIFIKASI YANG TIDAK WAJIB LAPOR -->
+        <section id="pengecualian" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-l-4 border-lpsk-sky pl-4">
+                <div>
+                    <span class="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Ketentuan KPK — Pasal 2 Ayat 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">16 Jenis Gratifikasi yang Tidak Wajib Lapor</h2>
+                    <p class="text-slate-600 text-sm">Pemberian yang wajar dan berlaku umum yang dikecualikan dari kewajiban pelaporan sepanjang tidak ada konflik kepentingan.</p>
+                </div>
+                <!-- Search Bar for 16 Types -->
+                <div class="mt-4 md:mt-0 w-full md:w-72">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="search16Input" onkeyup="filter16Items()" placeholder="Cari jenis gratifikasi..." 
+                               class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div id="grid16Container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Item a -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">a</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Pemberian Keluarga</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Pemberian dari kakek/nenek, bapak/ibu/mertua, suami/istri, anak/menantu, paman/bibi, kakak/adik/ipar, sepupu, keponakan (tanpa konflik kepentingan).
+                    </p>
+                </div>
+
+                <!-- Item b -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">b</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Keuntungan/Bunga Investasi</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Keuntungan atau bunga dari penempatan dana, investasi, atau kepemilikan saham pribadi yang Berlaku Umum.
+                    </p>
+                </div>
+
+                <!-- Item c -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-xs">c</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Manfaat Koperasi / Organisasi</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Manfaat dari koperasi, organisasi kepegawaian, atau organisasi sejenis berdasarkan keanggotaan yang Berlaku Umum.
+                    </p>
+                </div>
+
+                <!-- Item d -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs">d</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Perangkat / Kit Seminar Kedinasan</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Seminar kit, perlengkapan peserta konferensi/lokakarya/pelatihan kedinasan yang Berlaku Umum bagi seluruh peserta.
+                    </p>
+                </div>
+
+                <!-- Item e -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs">e</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Hadiah Promosi Berlogo</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Hadiah non-uang/non-alat tukar sebagai promosi/sosialisasi berlogo/pesan sosialisasi, berlaku umum & tanpa konflik kepentingan.
+                    </p>
+                </div>
+
+                <!-- Item f -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">f</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Hadiah Kejuaraan Mandiri</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Hadiah, apresiasi, atau penghargaan dari kompetisi/kejuaraan yang diikuti dengan biaya sendiri dan tidak terkait kedinasan.
+                    </p>
+                </div>
+
+                <!-- Item g -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xs">g</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Penghargaan Prestasi Kerja</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Penghargaan uang/barang terkait peningkatan prestasi kerja resmi dari pemerintah sesuai peraturan perundang-undangan.
+                    </p>
+                </div>
+
+                <!-- Item h -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-xs">h</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Hadiah Undian & Discount Public</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Hadiah langsung/undian, diskon/rabat, voucher, point rewards, suvenir yang Berlaku Umum dan tidak terkait kedinasan.
+                    </p>
+                </div>
+
+                <!-- Item i -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs">i</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Kompensasi Profesi Luar Dinas</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Honor/kompensasi profesi di luar kegiatan kedinasan yang tidak terkait tugas/kewajiban, tanpa konflik kepentingan & tidak melanggar kode etik.
+                    </p>
+                </div>
+
+                <!-- Item j -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs">j</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Kompensasi Kedinasan Resmi</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Honorarium, transport, akomodasi kedinasan sesuai Standar Biaya Berlaku instansi (tanpa pembiayaan ganda / konflik kepentingan).
+                    </p>
+                </div>
+
+                <!-- Item k -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-xs">k</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Karangan Bunga Ucapan</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Karangan bunga untuk pernikahan, duka cita, khitanan, pisah sambut, pensiun, promosi jabatan, atau upacara adat/agama.
+                    </p>
+                </div>
+
+                <!-- Item l (With Rp 1.5M limit) -->
+                <div class="item16-card bg-amber-50/60 p-4 rounded-xl border border-amber-200 shadow-sm hover:border-amber-400 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center font-bold text-xs">l</div>
+                            <h4 class="font-bold text-slate-900 text-xs">Pernikahan / Adat / Agama</h4>
+                        </div>
+                        <span class="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded font-bold">Maks Rp 1,5 Juta</span>
+                    </div>
+                    <p class="text-[11px] text-slate-700 leading-relaxed">
+                        Pemberian terkait pertunangan, pernikahan, kelahiran, aqiqah, khitanan, dll. Maksimal <strong>Rp 1.500.000,00</strong> per pemberi.
+                    </p>
+                </div>
+
+                <!-- Item m -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xs">m</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Pemberian Musibah / Bencana</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Bantuan terkait musibah/bencana yang dialami pegawai, pasangan, anak, atau orang tua/mertua sepanjang wajar & tanpa konflik kepentingan.
+                    </p>
+                </div>
+
+                <!-- Item n (With peer limits) -->
+                <div class="item16-card bg-blue-50/60 p-4 rounded-xl border border-blue-200 shadow-sm hover:border-blue-400 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 rounded-lg bg-blue-200 text-blue-900 flex items-center justify-center font-bold text-xs">n</div>
+                            <h4 class="font-bold text-slate-900 text-xs">Sesama Rekan Kerja</h4>
+                        </div>
+                        <span class="text-[10px] bg-blue-200 text-blue-900 px-2 py-0.5 rounded font-bold">Maks Rp 500rb / Rp 1,5Jt/th</span>
+                    </div>
+                    <p class="text-[11px] text-slate-700 leading-relaxed">
+                        Pemberian non-uang antar rekan kerja. Maks <strong>Rp 500.000</strong>/pemberian, dan akumulasi maks <strong>Rp 1.500.000</strong>/tahun dari pemberi yang sama.
+                    </p>
+                </div>
+
+                <!-- Item o -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">o</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Hidangan / Sajian Acara</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Pemberian berupa hidangan, makanan, atau sajian konsumsi yang Berlaku Umum dalam suatu acara resmi/kedinasan.
+                    </p>
+                </div>
+
+                <!-- Item p -->
+                <div class="item16-card bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-all">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-slate-200 text-slate-800 flex items-center justify-center font-bold text-xs">p</div>
+                        <h4 class="font-bold text-slate-900 text-xs">Plakat / Cenderamata Instansi</h4>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        Plakat/cenderamata antar-instansi hubungan kedinasan/kenegaraan (untuk instansi, bukan atas nama individu pegawai).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Important Exception Note -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 flex items-start space-x-3">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+                <div>
+                    <strong>Pengecualian Aturan Internal Instansi (Pasal 2 Ayat 4 Per-KPK):</strong> Ketentuan 16 pengecualian di atas TIDAK BERLAKU apabila peraturan internal LPSK secara khusus melarang pemberian tersebut.
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: TATA CARA PELAPORAN GRATIFIKASI -->
+        <section id="tata-cara" class="space-y-6 scroll-mt-24">
+            <div class="border-l-4 border-lpsk-gold pl-4">
+                <span class="text-xs font-extrabold text-amber-600 uppercase tracking-widest">SOP UP-010 LPSK</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tata Cara Pelaporan Gratifikasi</h2>
+                <p class="text-slate-600 text-sm">Alur baku pelaporan penerimaan atau penolakan gratifikasi oleh Insan LPSK hingga penetapan status oleh KPK.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-8">
+                <!-- Dual Route Choice Header -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-4 flex items-start space-x-3">
+                        <div class="p-2 bg-amber-500 text-slate-900 rounded-lg text-lg font-black"><i class="fa-solid fa-building-flag"></i></div>
+                        <div>
+                            <h4 class="font-extrabold text-amber-950 text-sm">Jalur Direct Utama: Via UPG LPSK / HiSabwas</h4>
+                            <p class="text-xs text-amber-900 mt-1">Gunakan link resmi BISIK: <a href="https://bit.ly/HiSabwasLPSK" target="_blank" class="underline font-bold text-amber-950">bit.ly/HiSabwasLPSK</a>. Tim Bagian Pengawasan LPSK akan membantu verifikasi, pengadministrasian, dan penerusan laporan ke KPK.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start space-x-3">
+                        <div class="p-2 bg-slate-800 text-white rounded-lg text-lg"><i class="fa-solid fa-laptop text-red-400"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Jalur Direct Alternatif: KPK GOL</h4>
+                            <p class="text-xs text-slate-600 mt-1">Langsung via portal nasional: <a href="https://gol.kpk.go.id" target="_blank" class="underline font-bold text-red-600">gol.kpk.go.id</a> atau Aplikasi GOL KPK secara mandiri.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOP Flow Chart Timeline -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-900 text-sm border-b pb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-diagram-next text-amber-500 mr-2"></i> Tahapan Pelaporan Berdasarkan SOP LPSK (UP-010)</span>
+                        <span class="text-xs text-slate-500 font-normal">SLA Waktu Terukur</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-3 relative">
+                        <!-- Step 1 -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-900 font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-pen-to-square"></i></span>
+                                <span class="text-[10px] font-bold text-slate-500">Pelapor</span>
+                            </div>
+                            <h5 class="font-bold text-xs text-slate-900">Input Laporan BISIK</h5>
+                            <p class="text-[11px] text-slate-600">Melaporkan penerimaan/penolakan via bit.ly/HiSabwasLPSK / GOL KPK lengkap dengan foto & dokumen pendukung.</p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-user-check"></i></span>
+                                <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">2 Jam</span>
+                            </div>
+                            <h5 class="font-bold text-xs text-slate-900">Disposisi Kabag Pengawasan</h5>
+                            <p class="text-[11px] text-slate-600">Kabag Pengawasan selaku Ketua UPG menerima laporan & mendisposisikan kepada Tim UPG untuk verifikasi.</p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-magnifying-glass font-bold"></i></span>
+                                <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">15 Jam</span>
+                            </div>
+                            <h5 class="font-bold text-xs text-slate-900">Analisis UPG</h5>
+                            <p class="text-[11px] text-slate-600">Tim UPG mengkaji kelengkapan. Jika kurang lengkap, dikembalikan ke Pelapor untuk diperbaiki.</p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-paper-plane"></i></span>
+                                <span class="text-[10px] font-bold bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded">15 Menit</span>
+                            </div>
+                            <h5 class="font-bold text-xs text-slate-900">Terusan ke KPK</h5>
+                            <p class="text-[11px] text-slate-600">Tim UPG meneruskan Laporan Hasil Analisis ke KPK via aplikasi GOL KPK & penyerahan fisik barang jika ada.</p>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center"><i class="fa-solid fa-file-signature"></i></span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Max 30 HK</span>
+                            </div>
+                            <h5 class="font-bold text-xs text-slate-900">SK KPK & Tindak Lanjut</h5>
+                            <p class="text-[11px] text-slate-600">KPK menerbitkan SK Penetapan Status. UPG menyampaikan ke Pelapor & melakukan BAST objek.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PENETAPAN STATUS KEPEMILIKAN & JANGKA WAKTU -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- SECTION: Penetapan Status Kepemilikan -->
+            <section id="penetapan-status" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 scroll-mt-24">
+                <div class="border-l-4 border-lpsk-blue pl-3">
+                    <span class="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Pasal 17 Per-KPK</span>
+                    <h2 class="text-xl font-bold text-slate-900">Penetapan Status Kepemilikan Gratifikasi</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Status 1: Milik Penerima -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-2">
+                        <div class="flex items-center space-x-2 text-emerald-700 font-bold text-sm">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Milik Penerima Gratifikasi</span>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            Ditetapkan menjadi milik pelapor jika hasil analisis KPK membuktikan pemberian tidak berhubungan dengan jabatan dan tidak bertentangan dengan kewajiban tugas. Objek dikembalikan ke pelapor.
+                        </p>
+                    </div>
+
+                    <!-- Status 2: Milik Negara -->
+                    <div class="p-4 rounded-xl border border-red-200 bg-red-50/50 space-y-2">
+                        <div class="flex items-center space-x-2 text-red-700 font-bold text-sm">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>Milik Negara</span>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            Ditetapkan menjadi milik negara jika berhubungan dengan jabatan/tugas. Otomatis ditetapkan milik negara apabila:
+                        </p>
+                        <ul class="text-[11px] text-slate-600 list-disc pl-4 space-y-1">
+                            <li>Dilaporkan <strong>lewat 30 hari kerja</strong> sejak diterima.</li>
+                            <li>Menjadi <strong>temuan pengawas internal</strong> (Inspektorat) sebelum dilaporkan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Jangka Waktu Penetapan Status -->
+            <section id="jangka-waktu" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 scroll-mt-24">
+                <div class="border-l-4 border-lpsk-gold pl-3">
+                    <span class="text-xs font-extrabold text-amber-600 uppercase tracking-widest">Pasal 18 & 19 Per-KPK</span>
+                    <h2 class="text-xl font-bold text-slate-900">Jangka Waktu Penetapan Status Kepemilikan Gratifikasi</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center p-3 bg-slate-50 rounded-xl border border-slate-200 space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-900 font-extrabold flex items-center justify-center text-sm shrink-0">
+                            30 HK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900">Batas Penetapan Status oleh KPK</h4>
+                            <p class="text-[11px] text-slate-600">Paling lama <strong>30 (tiga puluh) hari kerja</strong> sejak laporan diterima lengkap oleh KPK (Keputusan Pimpinan KPK).</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-3 bg-slate-50 rounded-xl border border-slate-200 space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">
+                            7 HK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900">Penyampaian SK ke Penerima</h4>
+                            <p class="text-[11px] text-slate-600">Surat Keputusan Pimpinan KPK disampaikan kepada Penerima paling lama <strong>7 (tujuh) hari kerja</strong> sejak ditetapkan.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-3 bg-slate-50 rounded-xl border border-slate-200 space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 text-white font-extrabold flex items-center justify-center text-sm shrink-0">
+                            20 HK
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs text-slate-900">Batas Melengkapi Laporan Kurang Lengkap</h4>
+                            <p class="text-[11px] text-slate-600">Pelapor diberi waktu maksimal <strong>20 hari kerja</strong> untuk melengkapi data laporan.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION: TINDAK LANJUT HASIL PELAPORAN -->
+        <section id="tindak-lanjut" class="space-y-6 scroll-mt-24">
+            <div class="border-l-4 border-lpsk-blue pl-4">
+                <span class="text-xs font-extrabold text-blue-600 uppercase tracking-widest">Penanganan Objek Gratifikasi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tindak Lanjut Hasil Pelaporan</h2>
+                <p class="text-slate-600 text-sm">Penanganan fisik barang, makanan mudah rusak, hingga penyerahan untuk kemanfaatan publik (Pasal 5 & Pasal 20 Per-KPK).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Action 1: Makanan / Minuman mudah rusak -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Pasal 5 Ayat 2 & 3</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Makanan / Minuman Mudah Rusak</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Pelapor <strong>tidak wajib menyerahkan fisik objek</strong> berupa makanan/minuman yang mudah rusak ke KPK/UPG. Objek tersebut dapat <strong>langsung disalurkan untuk kemanfaatan sosial</strong> (misal: panti asuhan, yayasan, dll).
+                    </p>
+                </div>
+
+                <!-- Action 2: Pengembalian ke Pelapor / UPG -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Pasal 20 Ayat 1 & 3</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Pengembalian Objek Milik Penerima</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Jika SK KPK menetapkan barang menjadi milik Penerima, objek yang telah diterima KPK/UPG diserahkan kembali kepada Pelapor melalui pengembalian langsung atau serah terima via UPG Bagian Pengawasan LPSK.
+                    </p>
+                </div>
+
+                <!-- Action 3: Penyerahan ke Negara / Kemanfaatan Publik -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Pasal 20 (4) & Pasal 31</span>
+                    <h4 class="font-bold text-slate-900 text-sm">Penyerahan untuk Kemanfaatan Publik</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Jika objek tidak diambil Pelapor dalam waktu <strong>1 (satu) tahun</strong> sejak penetapan status, atau objek diterima tanpa identitas/keterangan lengkap dalam 1 tahun, barang diserahkan ke negara untuk kemanfaatan publik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PERAN BAGIAN PENGAWASAN SELAKU UPG LPSK -->
+        <section id="upg-role" class="bg-slate-900 text-white rounded-3xl p-8 shadow-xl relative overflow-hidden scroll-mt-24">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+            
+            <div class="space-y-6 relative z-10">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">Tugas & Fungsi Resmi UPG LPSK</span>
+                        <h2 class="text-2xl font-extrabold text-white">Peran Bagian Pengawasan Selaku Unit Pengendalian Gratifikasi (UPG) di Lingkungan LPSK</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-inbox mr-2"></i> Penerimaan Laporan BISIK</div>
+                        <p class="text-slate-300">Bagian Pengawasan menerima, mengadministrasikan, dan meneruskan laporan gratifikasi Pegawai LPSK kepada KPK melalui portal bit.ly/HiSabwasLPSK.</p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-boxes-packing mr-2"></i> Pemeliharaan Titipan Objek</div>
+                        <p class="text-slate-300">Melakukan pemeliharaan barang gratifikasi yang dititipkan kepada UPG Bagian Pengawasan sampai adanya SK penetapan KPK.</p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-file-contract mr-2"></i> Eksekusi Tindak Lanjut</div>
+                        <p class="text-slate-300">Melaksanakan dan mengadministrasikan tindak lanjut penanganan sesuai Keputusan Pimpinan KPK.</p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-chart-line mr-2"></i> Evaluasi & Pelaporan Pimpinan</div>
+                        <p class="text-slate-300">Merencanakan, melaksanakan, mengevaluasi, dan melaporkan kegiatan pengendalian gratifikasi secara berkala ke Pimpinan LPSK.</p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-gavel mr-2"></i> Penyusunan Aturan & SOP</div>
+                        <p class="text-slate-300">Menyusun regulasi teknis internal dan Standar Operasional Prosedur (seperti SOP UP-010) terkait pengendalian gratifikasi.</p>
+                    </div>
+
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 flex items-center"><i class="fa-solid fa-chalkboard-user mr-2"></i> Edukasi & Literasi Gratifikasi</div>
+                        <p class="text-slate-300">Bagian Pengawasan menyediakan modul literasi gratifikasi (<a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" class="underline text-emerald-400">bit.ly/LiterasiGratifikasiLPSK</a>) serta menggelar sosialisasi berkala.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MATERI LITERASI & KETENTUAN KHUSUS KPK -->
+        <section id="literasi-gratifikasi" class="space-y-6 scroll-mt-24">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-extrabold text-emerald-600 uppercase tracking-widest">Pusat Edukasi & Regulasi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Materi Literasi Gratifikasi & Ketentuan Peraturan KPK</h2>
+                <p class="text-slate-600 text-sm">Akses tautan direct pelaporan HiSabwas, KPK GOL, modul pembelajaran resmi, dan ketentuan penting Peraturan KPK.</p>
+            </div>
+
+            <!-- Direct Link & Literasi Module Banner Card -->
+            <div class="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 rounded-2xl p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-semibold">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Pusat Literasi Bagian Pengawasan LPSK</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">Materi Literasi Gratifikasi LPSK</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Akses kumpulan e-book, panduan saku, paparan sosialisasi, dan regulasi lengkap seputar Budaya Antigratifikasi untuk Insan Lembaga Perlindungan Saksi dan Korban.
+                    </p>
+                    <div class="font-mono text-xs text-amber-300 bg-slate-900/60 inline-block px-3 py-1.5 rounded-lg border border-slate-700">
+                        Link Direct Tautan: <strong class="text-white">bit.ly/LiterasiGratifikasiLPSK</strong>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                    <button onclick="copyLink('https://bit.ly/LiterasiGratifikasiLPSK')" 
+                            class="inline-flex items-center justify-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-3 rounded-xl text-xs transition border border-slate-600">
+                        <i class="fa-solid fa-copy"></i>
+                        <span>Salin Link</span>
+                    </button>
+                    <a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center space-x-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-xs transition-all shadow-lg hover:shadow-emerald-500/30">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>Buka Literasi</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Per-KPK Key Rules -->
+            <div id="ketentuan-kpk" class="space-y-4 pt-2 scroll-mt-24">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-scroll text-blue-600"></i>
+                    <h3 class="font-extrabold text-slate-900 text-base">Ketentuan Lain Peraturan KPK Terkait Gratifikasi</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Provision 1: Pelaporan Penolakan -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-[10px] bg-rose-100 text-rose-800 font-extrabold px-2 py-0.5 rounded">Pasal 4A</span>
+                        <h4 class="font-bold text-slate-900 text-xs">Pelaporan Penolakan Gratifikasi</h4>
+                        <p class="text-[11px] text-slate-600">
+                            Pegawai yang dengan tegas <strong>menolak gratifikasi</strong> berhak melaporkan penolakan tersebut sebagai bukti komitmen integritas.
+                        </p>
+                    </div>
+
+                    <!-- Provision 2: Laporan Lewat 30 Hari -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-[10px] bg-amber-100 text-amber-800 font-extrabold px-2 py-0.5 rounded">Pasal 17 (4)</span>
+                        <h4 class="font-bold text-slate-900 text-xs">Ketentuan Pelaporan > 30 Hari</h4>
+                        <p class="text-[11px] text-slate-600">
+                            Laporan yang disampaikan setelah >30 hari kerja otomatis ditetapkan Milik Negara. Ketentuan pidana Pasal 12B UU Tipikor tetap berlaku.
+                        </p>
+                    </div>
+
+                    <!-- Provision 3: Tanda Tangan Elektronik -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-[10px] bg-blue-100 text-blue-800 font-extrabold px-2 py-0.5 rounded">Pasal 19 (1)</span>
+                        <h4 class="font-bold text-slate-900 text-xs">Penandatanganan TTE & Mandat</h4>
+                        <p class="text-[11px] text-slate-600">
+                            SK Pimpinan KPK disahkan menggunakan Tanda Tangan Elektronik (TTE) dan Pimpinan KPK dapat memberikan mandat penandatanganan kepada Deputi/Direktur.
+                        </p>
+                    </div>
+
+                    <!-- Provision 4: Laporan Tidak Lengkap -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-[10px] bg-slate-100 text-slate-800 font-extrabold px-2 py-0.5 rounded">Pasal 9 & 31</span>
+                        <h4 class="font-bold text-slate-900 text-xs">Batas Waktu & Objek Anonim</h4>
+                        <p class="text-[11px] text-slate-600">
+                            Laporan tidak dilengkapi dlm 20 hari kerja atau barang tanpa keterangan lengkap dalam 1 tahun tidak ditindaklanjuti & diserahkan untuk kemanfaatan publik.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIRECT ACTION BUTTONS BANNER WITH BRANDING & TAGLINE -->
+            <div class="bg-gradient-to-r from-lpsk-blue via-blue-900 to-slate-900 rounded-2xl p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-1.5 text-center md:text-left">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                        BISIK Bagian Pengawasan 🗣️
+                    </div>
+                    <p class="text-xs text-amber-100 italic">"Sebelum menerima gratifikasi, ber "bisik" (berkonsultasi) dulu ke Bagian Pengawasan.</p>
+                    <p class="text-xs text-amber-300 font-bold">Bijak Menilai, Bijak Melapor"</p>
+                    <h3 class="text-xl font-extrabold text-white pt-1">Akses Direct Pelaporan Penerimaan atau Penolakan Gratifikasi</h3>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                    <!-- Direct Link HiSabwas -->
+                    <a href="https://bit.ly/HiSabwasLPSK" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center space-x-2 bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold px-5 py-3 rounded-xl text-xs transition-all shadow-lg hover:shadow-amber-500/30">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Bit.ly/HiSabwasLPSK</span>
+                    </a>
+                    <!-- Direct Link KPK GOL -->
+                    <a href="https://gol.kpk.go.id" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center space-x-2 bg-red-600 hover:bg-red-500 text-white font-extrabold px-5 py-3 rounded-xl text-xs transition-all shadow-lg">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Gol.kpk.go.id</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERACTIVE WIZARD MODAL (CEK KEWAJIBAN LAPOR) -->
+    <div id="wizardModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative space-y-6">
+            <button onclick="closeWizard()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="border-b pb-3">
+                <div class="flex items-center space-x-2 text-amber-600 font-extrabold text-[10px] uppercase tracking-widest">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Cek Kewajiban Lapor — BISIK Bagian Pengawasan</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Uji Mandiri: Apakah Pemberian Ini Wajib Dilaporkan?</h3>
+            </div>
+
+            <!-- Question Step Container -->
+            <div id="wizardStepContent" class="space-y-4">
+                <!-- Questions injected via JS -->
+            </div>
+
+            <!-- Wizard Footer Buttons -->
+            <div id="wizardFooter" class="flex justify-between items-center pt-3 border-t">
+                <button id="prevBtn" onclick="prevQuestion()" class="text-xs font-bold text-slate-500 hover:text-slate-800 hidden">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </button>
+                <div class="text-[10px] text-slate-400 font-bold" id="stepIndicator">Langkah 1 dari 3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Link Copy -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-amber-400 px-4 py-3 rounded-xl shadow-2xl border border-amber-400/30 text-xs font-bold hidden flex items-center space-x-2 z-50 transition-all transform translate-y-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">Link berhasil disalin!</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-lpsk-dark text-slate-400 text-xs border-t border-slate-800 py-8 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold shrink-0">
+                    <i class="fa-solid fa-comments text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-extrabold text-slate-200">
+                        <span class="text-amber-400 font-black">BISIK</span> Bagian Pengawasan 🗣️ — UPG LPSK RI
+                    </p>
+                    <p class="text-[11px] text-slate-300 italic">"Sebelum menerima gratifikasi, ber "bisik" (berkonsultasi) dulu ke Bagian Pengawasan.</p>
+                    <p class="text-[11px] text-amber-300 font-bold">Bijak Menilai, Bijak Melapor"</p>
+                    <p class="text-[10px] text-amber-400 font-semibold mt-1">Biasakan yang benar, bukan benarkan yang biasa!</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Gedung LPSK RI, Jalan Raya Bogor KM 24, Ciracas, Jakarta Timur</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-[11px]">
+                <a href="https://bit.ly/HiSabwasLPSK" target="_blank" class="hover:text-amber-400 transition font-bold"><i class="fa-solid fa-paper-plane mr-1"></i> HiSabwas LPSK</a>
+                <a href="https://gol.kpk.go.id" target="_blank" class="hover:text-red-400 transition font-bold"><i class="fa-solid fa-globe mr-1"></i> KPK GOL</a>
+                <a href="https://bit.ly/LiterasiGratifikasiLPSK" target="_blank" class="hover:text-emerald-400 transition font-bold"><i class="fa-solid fa-book-open mr-1"></i> Literasi Gratifikasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Clipboard Copy Helper using document.execCommand for iframe compatibility
+        function copyLink(url) {
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Tautan berhasil disalin: ' + url);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            if (toast && toastMessage) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('hidden');
+                toast.classList.remove('translate-y-2');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            }
+        }
+
+        // Filter for 16 Non-Wajib Lapor items
+        function filter16Items() {
+            const input = document.getElementById('search16Input').value.toLowerCase();
+            const cards = document.getElementsByClassName('item16-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const text = cards[i].innerText.toLowerCase();
+                if (text.includes(input)) {
+                    cards[i].style.display = 'block';
+                } else {
+                    cards[i].style.display = 'none';
+                }
+            }
+        }
+
+        // Wizard Modal logic (Cek Kewajiban Lapor - BISIK)
+        let currentStep = 0;
+        const wizardQuestions = [
+            {
+                question: "1. Siapakah pihak yang memberikan barang / fasilitas tersebut kepada Anda?",
+                options: [
+                    { label: "Keluarga Inti (Kakek/Nenek, Orang Tua, Suami/Istri, Anak, Kakak/Adik) tanpa konflik kepentingan", result: "TIDAK WAJIB LAPOR (Pasal 2 Ayat 3a Per-KPK)", type: "safe" },
+                    { label: "Rekan Kerja sesama pegawai", next: 1 },
+                    { label: "Pihak Eksternal, Pemohon Perlindungan, Vendor, Mitra, atau Masyarakat", next: 2 }
+                ]
+            },
+            {
+                question: "2. Berapa nilai pemberian dari rekan kerja tersebut dan apa bentuknya?",
+                options: [
+                    { label: "Bukan berupa uang, bernilai di bawah Rp 500.000 (tidak ada konflik kepentingan)", result: "TIDAK WAJIB LAPOR (Pasal 2 Ayat 3n Per-KPK)", type: "safe" },
+                    { label: "Berupa uang ATAU bernilai di atas Rp 500.000", result: "WAJIB DILAPORKAN ke UPG LPSK (bit.ly/HiSabwasLPSK) / KPK GOL dalam 30 hari kerja!", type: "report" }
+                ]
+            },
+            {
+                question: "3. Apakah pemberian tersebut berkaitan dengan tugas, wewenang, atau posisi jabatan Anda di LPSK?",
+                options: [
+                    { label: "Ya, ada kaitannya dengan tugas kedinasan / wewenang saya", result: "WAJIB DILAPORKAN! Hubungi Bagian Pengawasan LPSK via bit.ly/HiSabwasLPSK atau KPK GOL.", type: "report" },
+                    { label: "Sama sekali tidak berkaitan, murni penyelenggaraan acara personal (Pernikahan/Agama) < Rp 1,5 Juta", result: "TIDAK WAJIB LAPOR (Pasal 2 Ayat 3l Per-KPK)", type: "safe" },
+                    { label: "Berupa makanan / minuman yang mudah rusak", result: "TIDAK WAJIB SERAHKAN BARANG. Boleh langsung disalurkan ke sosial/panti, dan dilaporkan/dicatat ke UPG LPSK.", type: "safe" }
+                ]
+            }
+        ];
+
+        function openWizard() {
+            currentStep = 0;
+            document.getElementById('wizardModal').classList.remove('hidden');
+            renderWizardStep();
+        }
+
+        function closeWizard() {
+            document.getElementById('wizardModal').classList.add('hidden');
+        }
+
+        function renderWizardStep() {
+            const container = document.getElementById('wizardStepContent');
+            const stepIndicator = document.getElementById('stepIndicator');
+            const prevBtn = document.getElementById('prevBtn');
+
+            if (currentStep > 0) {
+                prevBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+
+            const q = wizardQuestions[currentStep];
+            stepIndicator.textContent = `Langkah ${currentStep + 1} dari ${wizardQuestions.length}`;
+
+            let html = `<p class="font-bold text-xs text-slate-800 leading-relaxed">${q.question}</p>`;
+            html += `<div class="space-y-2 mt-3">`;
+
+            q.options.forEach((opt) => {
+                if (opt.result) {
+                    html += `<button onclick="showWizardResult('${opt.result}', '${opt.type}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-xs font-semibold text-slate-700 transition flex items-center justify-between">
+                                <span>${opt.label}</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                             </button>`;
+                } else {
+                    html += `<button onclick="nextQuestion(${opt.next})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-xs font-semibold text-slate-700 transition flex items-center justify-between">
+                                <span>${opt.label}</span>
+                                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                             </button>`;
+                }
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function nextQuestion(nextIdx) {
+            currentStep = nextIdx;
+            renderWizardStep();
+        }
+
+        function prevQuestion() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderWizardStep();
+            }
+        }
+
+        function showWizardResult(resultText, type) {
+            const container = document.getElementById('wizardStepContent');
+            const stepIndicator = document.getElementById('stepIndicator');
+            stepIndicator.textContent = "Hasil Cek Kewajiban Lapor";
+
+            let iconClass = type === 'safe' ? 'fa-circle-check text-emerald-500' : 'fa-triangle-exclamation text-amber-500';
+            let bgClass = type === 'safe' ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200';
+
+            let html = `
+                <div class="p-4 rounded-2xl border ${bgClass} text-center space-y-3">
+                    <i class="fa-solid ${iconClass} text-3xl"></i>
+                    <h4 class="font-extrabold text-sm text-slate-900">Hasil Cek Kewajiban Lapor</h4>
+                    <p class="text-xs font-semibold text-slate-700 leading-relaxed">${resultText}</p>
+                </div>
+                <div class="pt-2 flex gap-2">
+                    ${type === 'report' ? `
+                        <a href="https://bit.ly/HiSabwasLPSK" target="_blank" class="w-full text-center bg-amber-500 text-slate-900 font-extrabold py-2.5 rounded-xl text-xs hover:bg-amber-400 transition shadow">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> Lapor via HiSabwas
+                        </a>
+                    ` : ''}
+                    <button onclick="openWizard()" class="w-full text-center bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-slate-700 transition">
+                        Ulangi Uji
+                    </button>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
